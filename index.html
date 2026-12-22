@@ -244,7 +244,11 @@
     };
 
     const LAMP_STORE = JSON.parse(JSON.stringify(DEFAULT_LAMP_DATA));
-    let currentModelId = 'LAMP-02';
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramItem = urlParams.get('item');
+    const validModels = ['LAMP-01', 'LAMP-02', 'MOKA-01'];
+    const initialModelId = validModels.includes(paramItem) ? paramItem : 'LAMP-02';
+    let currentModelId = initialModelId;
     let activeHighlight = 'ALL';
 
     function showExportToast(msg) {
@@ -1688,11 +1692,8 @@
       } catch (err) { showExportToast('PDF 匯出發生錯誤。'); }
     }
 
-    // 初始化
-    buildHighlightBarForModel('LAMP-02');
-    buildControlPanelForModel('LAMP-02');
-    buildExportOptionsForModel('LAMP-02');
-    render();
+    // 初始化（支援網址參數 ?item=LAMP-01 / LAMP-02 / MOKA-01）
+    switchLampModel(initialModelId);
   </script>
 </body>
 </html>
